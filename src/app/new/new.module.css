@@ -1,0 +1,471 @@
+.content {
+  container-type: inline-size;
+  --pad: clamp(18px, 2.2vw, 32px);
+}
+.hero {
+  margin-bottom: 24px;
+}
+.intro p {
+  margin-top: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.form {
+  position: relative;
+  padding: var(--pad);
+}
+.form label,
+.form legend {
+  font-size: 14px;
+  font-weight: 540;
+  letter-spacing: -0.013em;
+  line-height: 20px;
+}
+.repoHead,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.repoHead {
+  margin-bottom: 10px;
+}
+.demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 530;
+  letter-spacing: -0.01em;
+}
+.demo:hover {
+  color: #15459b;
+  text-decoration: underline;
+}
+.field,
+.select > button,
+.count {
+  background: white;
+  border: 1px solid #d4d9e2;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px #192c4807;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 45px;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.field {
+  padding: 0 14px;
+  color: #333d50;
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  padding: 13px 0;
+  background: transparent;
+  color: var(--text);
+  outline: none;
+}
+.field input::placeholder {
+  color: #7d8595;
+}
+.field button {
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+}
+.field button:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+.field:hover,
+.select > button:hover,
+.count:hover {
+  border-color: #aebacb;
+}
+.field:focus-within,
+.select > button[aria-expanded="true"] {
+  border-color: #6d93e0;
+  box-shadow: 0 0 0 3px #285fce14;
+}
+.field.invalid {
+  border-color: #dc7777;
+}
+.local {
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 530;
+  color: #087554;
+  background: #e4f9ef;
+}
+.sampleCopy,
+.feedback {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.sampleCopy {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.feedback svg {
+  margin-top: 2px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.78fr) minmax(145px, 1fr);
+  align-items: end;
+  gap: 22px;
+  margin-top: 25px;
+}
+.select {
+  position: relative;
+}
+.select label,
+.controls legend {
+  display: block;
+  margin-bottom: 9px;
+}
+.select > button {
+  padding: 0 14px;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+.select > button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select > button svg {
+  color: var(--muted);
+}
+.select > button svg:last-child {
+  margin-left: auto;
+}
+.select > button[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.menu {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  bottom: 53px;
+  width: 100%;
+  min-width: 320px;
+  max-height: 70svh;
+  overflow: auto;
+  padding: 6px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow:
+    0 9px 28px #1a30571a,
+    0 2px 4px #1a305708;
+}
+.menu button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  font-size: 14px;
+  padding: 10px;
+  width: 100%;
+  font-weight: 510;
+  border-radius: 7px;
+}
+.menu button svg {
+  color: var(--muted);
+}
+.menu button[aria-selected="true"],
+.menu button[aria-selected="true"] svg {
+  color: var(--accent);
+}
+.menu button:hover {
+  background: var(--bg);
+}
+.menu button:focus-visible {
+  outline: none;
+  background: var(--blue-soft);
+}
+.menu small {
+  display: block;
+  font-size: 12px;
+  color: #5d687d;
+  margin-top: 2px;
+  font-weight: 420;
+}
+.menu button svg:nth-child(3) {
+  margin-left: auto;
+}
+.count {
+  padding: 3px;
+  gap: 3px;
+  background: var(--surface);
+}
+.count label {
+  flex: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  height: 37px;
+  border-radius: 6px;
+  color: #586479;
+  transition: background-color 0.16s;
+}
+.count label:hover {
+  background: #eef1f6;
+}
+.count input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.count label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.count .chosen,
+.count .chosen:hover {
+  background: var(--blue-soft);
+  border-color: #b7d0ff;
+  color: #1b54be;
+  font-weight: 600;
+}
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: var(--pad);
+  padding-top: 21px;
+}
+.duration {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.duration span,
+.duration strong {
+  display: block;
+}
+.duration strong {
+  color: #293246;
+  font-weight: 540;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.footer .go {
+  min-height: 42px;
+  padding: 0 18px;
+  gap: 12px;
+  font-size: 14px;
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pad);
+  margin-top: 30px;
+}
+.details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.details svg {
+  padding: 8px;
+  width: 34px;
+  height: 34px;
+  color: #245bc1;
+  background: #e5efff;
+  border-radius: 9px;
+}
+.details li:nth-child(2) svg {
+  background: #fff2dd;
+  color: #a95d0e;
+}
+.details li:last-child svg {
+  background: #dcf6ed;
+  color: #057b58;
+}
+.details li h2 {
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: -0.018em;
+}
+.details p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.progress {
+  min-height: 268px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+.progress h2 {
+  font-size: 20px;
+  text-align: center;
+}
+.scanner {
+  color: var(--accent);
+  background: var(--blue-soft);
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+.progress ul {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 2cqw, 30px);
+  margin-top: 6px;
+}
+.progress li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.progress li span {
+  border: 1px solid #a4afbf;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+}
+.progress .done {
+  color: var(--accent);
+}
+@container (max-width:655px) {
+  .progress ul {
+    flex-direction: column;
+  }
+  .details {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 24px 4px 0;
+  }
+  .controls {
+    gap: 15px;
+  }
+  .content .select > button {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+}
+@container (max-width:550px) {
+  .form {
+    padding: 18px 16px;
+  }
+  .hero {
+    margin-bottom: 20px;
+  }
+  .field {
+    padding: 0 11px;
+    gap: 9px;
+  }
+  .field input {
+    font-size: 16px;
+    letter-spacing: -0.013em;
+  }
+  .field input::placeholder {
+    font-size: 13px;
+  }
+  .field > svg {
+    width: 18px;
+  }
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 19px;
+  }
+  .menu {
+    min-width: 0;
+  }
+  .menu button {
+    font-size: 13px;
+    gap: 8px;
+    padding: 9px;
+  }
+  .menu small {
+    font-size: 11px;
+  }
+  .footer {
+    margin-top: 19px;
+    padding-top: 17px;
+  }
+  .footer .go {
+    padding: 0 12px;
+  }
+  .repoHead label {
+    font-size: 13px;
+  }
+  .demo {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@container (max-width:425px) {
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .duration {
+    justify-content: center;
+    gap: 8px;
+  }
+  .duration div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .duration span::before {
+    content: "·";
+    margin-right: 6px;
+  }
+  .duration strong {
+    font-size: 12px;
+  }
+  .footer .go {
+    min-height: 45px;
+  }
+}
+@container (max-width:340px) {
+  .repoHead {
+    flex-wrap: wrap;
+  }
+  .select > button span {
+    white-space: normal;
+    line-height: 1.3;
+    padding-block: 5px;
+  }
+  .field input::placeholder {
+    font-size: 12px;
+  }
+}

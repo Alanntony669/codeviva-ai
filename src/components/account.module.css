@@ -1,0 +1,276 @@
+.auth {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 30px 14px;
+  background: #172e460f;
+}
+.authPanel {
+  border-radius: 16px;
+  background: #fff;
+  width: min(100%, 435px);
+  text-align: center;
+  padding: 33px 38px 25px;
+  box-shadow:
+    0 25px 70px #15253333,
+    0 1px 2px #141e312b;
+}
+.authPanel h1 {
+  font-size: 27px;
+  letter-spacing: -0.045em;
+  line-height: 1.22;
+  font-weight: 595;
+  margin: 24px 0 8px;
+}
+.authPanel p,
+.profileGrid p,
+.guest p,
+.identity p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.authPanel form,
+.profile {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+  margin: 24px 0 16px;
+}
+.authPanel label,
+.profile label,
+.profile legend {
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 540;
+  display: block;
+}
+.authPanel input,
+.profile input:not([type="radio"]),
+.profile select,
+.radios {
+  margin-top: 7px;
+}
+.authPanel form > button,
+.authPanel > a:nth-last-child(2) {
+  width: 100%;
+  min-height: 43px;
+  font-size: 14px;
+}
+.authPanel form small {
+  font-size: 12px;
+  font-weight: 420;
+  text-align: center;
+  color: #697589;
+  margin-top: -5px;
+}
+.password {
+  display: block;
+  position: relative;
+}
+.password input {
+  padding-right: 46px;
+}
+.password button {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  color: var(--muted);
+  padding: 5px;
+}
+.switch {
+  font-size: 13px;
+  color: #525d72;
+}
+.switch a {
+  color: var(--accent);
+  font-weight: 560;
+}
+.back {
+  display: inline-block;
+  font-size: 12px;
+  color: #667388;
+  margin-top: 16px;
+}
+.back:hover,
+.switch a:hover {
+  text-decoration: underline;
+}
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: #778296;
+  margin: 16px 0;
+}
+.or:before,
+.or:after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+.confirm > svg {
+  color: #079460;
+  margin: 22px auto 0;
+}
+.confirm a {
+  margin: 18px 0 5px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 18px;
+  padding: 22px;
+}
+.identity > div {
+  flex: 1;
+  min-width: 0;
+}
+.identity h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.identity > span:last-child {
+  background: #ebf8f3;
+  color: #087856;
+  font-size: 12px;
+  font-weight: 525;
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+.profileGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(235px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.profile,
+.side > div,
+.guest {
+  padding: 23px;
+}
+.profile {
+  margin: 0;
+  gap: 18px;
+}
+.profile h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.profile h2:nth-of-type(2) {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 5px;
+}
+.profile h2 svg {
+  color: #667086;
+}
+.profile input:disabled {
+  cursor: default;
+}
+.radios {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.radios label {
+  font-weight: 450;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.radios input {
+  accent-color: var(--accent);
+}
+.radios label:has(:checked) {
+  border-color: #9db7eb;
+  background: #f5f8ff;
+}
+.radios label:has(:disabled) {
+  cursor: default;
+}
+.side {
+  display: grid;
+  gap: 18px;
+}
+.side p,
+.guest p {
+  margin: 10px 0 17px;
+}
+.side dl {
+  margin: 12px 0 18px;
+}
+.side dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef0f4;
+  font-size: 13px;
+  color: var(--muted);
+}
+.side dd {
+  font-weight: 550;
+  color: var(--text);
+}
+@media (max-height: 780px) {
+  .auth {
+    padding: 17px 14px;
+  }
+  .authPanel {
+    padding-block: 25px 20px;
+  }
+  .authPanel h1 {
+    margin-top: 18px;
+  }
+  .authPanel form {
+    margin: 18px 0 12px;
+    gap: 13px;
+  }
+  .or {
+    margin: 12px 0;
+  }
+}
+@media (max-width: 760px) {
+  .profileGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .identity {
+    flex-wrap: wrap;
+  }
+  .identity > div {
+    min-width: 55%;
+  }
+  .profile,
+  .side > div,
+  .guest,
+  .identity {
+    padding: 17px;
+  }
+}
+@media (max-width: 500px) {
+  .authPanel {
+    padding: 27px 22px;
+  }
+  .authPanel h1 {
+    font-size: 25px;
+  }
+  .auth {
+    padding: 22px 15px;
+  }
+  .profile select {
+    font-size: 14px;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,7 @@
+# Garden backdrop
+
+The workspace background and demo avatar use [public/garden.png](public/garden.png). The built-in ImageGen tool generated this original painting from the prompt below. The interface and controls are rendered separately by the application.
+
+## Generation prompt
+
+> Create a single gorgeous widescreen 3:2 landscape, edge-to-edge French impressionist oil painting, original artwork. A summer garden beside a sunlit field, seen from close among flowers. Thick loose visible brushstrokes and raised impasto on textured linen, like a high-resolution museum scan of a real traditional oil on canvas. Across the upper quarter: pale luminous French blue sky in soft horizontal brushstrokes, overhanging lively olive green tree crowns on the top left and a tall, dark, windswept cypress-green tree breaking into the top edge near center right. Silvery sage and deep forest blue foliage, bright emerald grass, a warm yellow wheat field, soft distant blue hills. Along the lower left and bottom edges, very prominent thick white daisies with golden yolk centers, cornflowers and a sprinkling of vibrant red poppies. Abundant expressive color and thick directional dabs of paint, visibly textured and somewhat abstract, late 1800s plein-air work, painterly, alive, serene. Saturated greens and soft blue, warm afternoon sun. No lettering, no signatures, no people, no buildings, no graphic design or interface elements, no frames. This is a single oil painting.

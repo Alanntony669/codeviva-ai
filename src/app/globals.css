@@ -1,0 +1,224 @@
+@import "tailwindcss";
+:root {
+  color-scheme: light;
+  --bg: #f8f9fb;
+  --panel: #fff;
+  --surface: #f8fafc;
+  --border: #e1e5ec;
+  --text: #151926;
+  --muted: #646d7c;
+  --accent: #285fce;
+  --blue-soft: #ebf2ff;
+  --success: #07845b;
+  --font-mono: var(--font-geist-mono), monospace;
+  --rim: clamp(30px, 5.4vh, 76px);
+}
+@theme inline {
+  --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --color-lime: var(--accent);
+}
+html {
+  scrollbar-color: #c3cbd3 transparent;
+  scrollbar-width: thin;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  background: #d8e7ed;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url(/garden.png) center center/cover no-repeat;
+  z-index: -1;
+}
+button,
+a,
+input,
+textarea,
+select {
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+button:enabled,
+select,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.64;
+}
+button,
+select,
+input,
+textarea {
+  font-family: inherit;
+}
+:where(a, button, summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+::selection {
+  color: #103274;
+  background: #c7dafc;
+}
+svg {
+  flex-shrink: 0;
+}
+* {
+  scrollbar-color: #c3cbd3 transparent;
+  scrollbar-width: thin;
+}
+.subtle {
+  color: var(--muted);
+}
+.ui-btn,
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 15px;
+  font-weight: 540;
+  font-size: 13px;
+  border-radius: 7px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 1px 2px #212c4210;
+  white-space: nowrap;
+}
+.ui-btn {
+  background: #fff;
+  color: #21283a;
+  border: 1px solid #d0d5dc;
+}
+.ui-btn:hover {
+  background: #f5f7fa;
+  border-color: #aab6c6;
+}
+.primary-btn {
+  background: var(--accent);
+  color: white;
+  border: 1px solid #2457b9;
+  box-shadow:
+    inset 0 1px #ffffff1f,
+    0 1px 2px #25417418;
+}
+.primary-btn:hover:enabled,
+a.primary-btn:hover {
+  background: #1f50b4;
+}
+.ui-field {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid #d5dae2;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 14px;
+  width: 100%;
+  font-weight: 400;
+  box-shadow: 0 1px 2px #18203907;
+}
+.ui-field:focus {
+  outline: none;
+  border-color: #6d93e0;
+  box-shadow: 0 0 0 3px #285fce14;
+}
+.ui-field:disabled,
+.ui-field:read-only:not(select) {
+  background: #f5f7fa;
+  color: #5e697b;
+}
+.ui-error {
+  color: #bd3030;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.content-page {
+  padding: clamp(24px, 2.55vw, 42px) clamp(24px, 3vw, 48px) 38px;
+  min-width: 0;
+}
+.content-page h1 {
+  font-size: clamp(25px, 2.14vw, 34px);
+  font-weight: 565;
+  letter-spacing: -0.045em;
+  line-height: 1.26;
+  overflow-wrap: anywhere;
+}
+.content-page h2 {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 570;
+  letter-spacing: -0.024em;
+}
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 5px #162f5002;
+  min-width: 0;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 530;
+}
+.text-link:hover {
+  text-decoration: underline;
+}
+.loading-view {
+  min-height: 48vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.pop-in {
+  animation: appear 0.19s ease-out;
+}
+@media (max-width: 650px) {
+  .content-page {
+    padding: 22px 15px 36px;
+  }
+  .ui-field {
+    font-size: 16px;
+  }
+  .ui-btn,
+  .primary-btn {
+    padding: 0 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
